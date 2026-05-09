@@ -10,7 +10,7 @@ void xnp_init(void)
 	uart_init(uart0, 6660000ul);
 	uart_set_format(uart0, 6, 1, UART_PARITY_NONE);
 	gpio_set_function (12, GPIO_FUNC_UART);
-	iobank0_hw->io[12].ctrl = (iobank0_hw->io[12].ctrl & ~(3u<<8)) | (1u<<8); // invert UART output signal
+    gpio_set_outover(12, GPIO_OVERRIDE_INVERT);
 	gpio_init(11);
 	gpio_set_dir(11, GPIO_OUT);    
 	gpio_put(11, 1);
